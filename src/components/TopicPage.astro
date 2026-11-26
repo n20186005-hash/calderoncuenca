@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { MAPS_URL } from '../data/site';
+import { museumRoute } from '../data/topic-slugs';
+import { content } from '../data/content';
+import { localeMeta } from '../i18n';
 import {
   TOPIC_GROUP_LABELS,
   GROUP_HUB_LINKS,
@@ -16,26 +19,36 @@ interface Props { topic: TopicContent }
 const { topic } = Astro.props;
 const site = Astro.site?.toString();
 const path = topicPath(topic.slug);
-const groupLabel = TOPIC_GROUP_LABELS[topic.group];
+const pair = museumRoute(topic.slug);
+const english = pair?.en === topic.slug;
+const locale = english ? 'en' : 'es';
+const home = english ? '/en/' : '/';
+const nearby = `${home}#${content[locale].ids.cerca}`;
+const groupLabel = english ? 'Nearby places' : TOPIC_GROUP_LABELS[topic.group];
 const crumbs = [
-  { name: 'Parque Calderón', path: '/' },
-  { name: groupLabel, path: '/#guias' },
+  { name: 'Parque Calderón', path: home },
+  { name: groupLabel, path: english ? nearby : '/#guias' },
   { name: topic.navTitle, path }
 ];
 const related = relatedTopics(topic);
-const hubs = GROUP_HUB_LINKS[topic.group];
+const hubs = english
+  ? [{ label: 'What to see nearby', href: nearby }, { label: 'Main guide', href: home }]
+  : GROUP_HUB_LINKS[topic.group];
 const sources = [...new Set(['maps', ...topic.sources])].map((key) => SOURCE_LINKS[key as keyof typeof SOURCE_LINKS]);
 const faqPairs: [string, string][] = topic.faqs.map((f) => [f.q, f.a]);
 const mapsHref = topic.mapsQuery
   ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(topic.mapsQuery)}`
   : MAPS_URL;
-const isoDate = '2026-11-09';
+const isoDate = pair ? '2026-11-26' : '2026-11-09';
+const reviewDate = english ? '26 November 2026' : pair ? '26 de noviembre de 2026' : CHECK_DATE;
+const spanishPath = pair ? topicPath(pair.es) : path;
 const jsonLd = [
   articleLd(site, {
     title: topic.h1,
     description: topic.description,
     path,
     dateModified: isoDate,
+    language: localeMeta[locale].htmlLang,
     mentions: topic.mentions
   }),
   breadcrumbLd(site, crumbs),
@@ -45,8 +58,9 @@ const jsonLd = [
     : [])
 ];
 const alternates = [
-  { lang: 'es-EC', path },
-  { lang: 'x-default', path }
+  { lang: 'es-EC', path: spanishPath },
+  ...(pair ? [{ lang: 'en', path: topicPath(pair.en) }] : []),
+  { lang: 'x-default', path: spanishPath }
 ];
 const sections = topic.sections.map((s) => ({
   h2: s.h2,
@@ -57,26 +71,26 @@ const sections = topic.sections.map((s) => ({
 ---
 
 <BaseLayout
-  locale="es"
+  locale={locale}
   pageKey="home"
   title={topic.title}
   description={topic.description}
   canonicalPath={path}
   alternates={alternates}
-  langSwitchHref="/en/"
+  langSwitchHref={pair ? topicPath(english ? pair.es : pair.en) : '/en/'}
   jsonLd={jsonLd}
 >
   <main id="guia">
     <section class="relative overflow-hidden border-b border-black/10 bg-[#315849] text-white">
       <div class="mx-auto max-w-6xl px-6 py-14 lg:py-20">
-        <p class="sans text-xs font-semibold uppercase tracking-[.28em] text-white/70">{groupLabel} · Guía independiente</p>
+        <p class="sans text-xs font-semibold uppercase tracking-[.28em] text-white/70">{groupLabel} · {english ? 'Independent guide' : 'Guía independiente'}</p>
         <h1 class="mt-4 max-w-4xl text-4xl leading-[1.05] font-semibold tracking-[-.03em] md:text-6xl">{topic.h1}</h1>
         <p class="mt-6 max-w-3xl text-lg leading-8 text-white/80">{topic.lead}</p>
-        <p class="sans mt-7 text-sm text-white/70">Información revisada el {CHECK_DATE} · {topic.priority}</p>
+        <p class="sans mt-7 text-sm text-white/70">{english ? 'Reviewed on' : 'Información revisada el'} {reviewDate}{!pair && ` · ${topic.priority}`}</p>
       </div>
     </section>
 
-    <nav class="sans mx-auto max-w-6xl px-6 py-5 text-sm text-black/70" aria-label="Ruta de navegación">
+    <nav class="sans mx-auto max-w-6xl px-6 py-5 text-sm text-black/70" aria-label={english ? 'Breadcrumb' : 'Ruta de navegación'}>
       <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
         {crumbs.map((c, i) => (
           <li>
@@ -113,7 +127,7 @@ const sections = topic.sections.map((s) => ({
       ))}
 
       <section id="faq" class="mt-16">
-        <p class="sans text-xs uppercase tracking-[.2em] text-[#9b4e38]">Preguntas frecuentes</p>
+        <p class="sans text-xs uppercase tracking-[.2em] text-[#9b4e38]">{english ? 'Common questions' : 'Preguntas frecuentes'}</p>
         <h2 class="mt-3 text-4xl">FAQ</h2>
         <div class="mt-8 divide-y divide-black/10 border-y border-black/10">
           {topic.faqs.map((f) => (
@@ -126,12 +140,12 @@ const sections = topic.sections.map((s) => ({
       </section>
 
       <section id="relacionadas" class="mt-16">
-        <p class="sans text-xs uppercase tracking-[.2em] text-[#9b4e38]">Seguir leyendo</p>
-        <h2 class="mt-3 text-3xl">Guías relacionadas</h2>
+        <p class="sans text-xs uppercase tracking-[.2em] text-[#9b4e38]">{english ? 'More to explore' : 'Seguir leyendo'}</p>
+        <h2 class="mt-3 text-3xl">{english ? 'Related guides' : 'Guías relacionadas'}</h2>
         <div class="mt-7 grid gap-4 sm:grid-cols-2">
           {related.map((r) => (
-            <a href={topicPath(r.slug)} class="topic-card rounded-3xl border border-black/10 bg-white/55 p-6 no-underline">
-              <span class="sans text-xs uppercase tracking-[.16em] text-[#9b4e38]">{TOPIC_GROUP_LABELS[r.group]}</span>
+            <a href={topicPath(r.slug)} lang={english && !r.slug.startsWith('en/') ? 'es-EC' : undefined} class="topic-card rounded-3xl border border-black/10 bg-white/55 p-6 no-underline">
+              <span class="sans text-xs uppercase tracking-[.16em] text-[#9b4e38]">{english && r.slug.startsWith('en/') ? 'Nearby places' : TOPIC_GROUP_LABELS[r.group]}{english && !r.slug.startsWith('en/') && ' · ES'}</span>
               <span class="mt-2 block text-xl font-semibold">{r.navTitle}</span>
               <span class="mt-2 block text-sm leading-6 text-black/70">{r.card}</span>
             </a>
@@ -139,19 +153,21 @@ const sections = topic.sections.map((s) => ({
         </div>
         <div class="sans mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm">
           {hubs.map((h) => <a href={h.href} class="text-[#315849] underline">{h.label}</a>)}
-          <a href="/#guias" class="text-[#315849] underline">Ver todas las guías</a>
-          <a href={mapsHref} rel="noopener" class="text-[#315849] underline">Abrir en Google Maps ↗</a>
+          {!english && <a href="/#guias" class="text-[#315849] underline">Ver todas las guías</a>}
+          <a href={mapsHref} rel="noopener" class="text-[#315849] underline">{english ? 'Open in Google Maps ↗' : 'Abrir en Google Maps ↗'}</a>
         </div>
       </section>
 
       <section id="fuentes" class="mt-16 rounded-[2rem] bg-[#eee6d6] p-7">
-        <h2 class="text-2xl">Fuentes y verificación</h2>
-        <p class="sans mt-3 text-sm leading-6 text-black/75">Revisado el {CHECK_DATE}. Esta guía no publica precios, horarios de recintos ni nombres de negocios sin verificarlos; las condiciones se confirman en las fuentes oficiales y en el lugar.</p>
+        <h2 class="text-2xl">{english ? 'Sources and verification' : 'Fuentes y verificación'}</h2>
+        <p class="sans mt-3 text-sm leading-6 text-black/75">{pair
+          ? (english ? 'Check the city’s museum information before your visit.' : 'Consulta la información municipal del museo antes de la visita.')
+          : `Revisado el ${CHECK_DATE}. Esta guía no publica precios, horarios de recintos ni nombres de negocios sin verificarlos; las condiciones se confirman en las fuentes oficiales y en el lugar.`}</p>
         <ul class="sans mt-4 space-y-2 text-sm">
           {sources.map((s) => <li><a href={s.url} rel="noopener" class="text-[#315849] underline">{s.label} ↗</a></li>)}
         </ul>
-        <p class="sans mt-6 text-sm leading-6 text-black/75">Guía independiente de viaje. Este sitio no es el sitio oficial del Parque Calderón, del Municipio de Cuenca ni de ninguna institución pública o religiosa. El Parque Calderón forma parte del Centro Histórico inscrito por UNESCO, sin una declaración individual propia.</p>
-        <p class="sans mt-4 text-sm"><a href="/" class="text-[#315849] underline">Volver a la guía principal del Parque Calderón</a></p>
+        {!pair && <p class="sans mt-6 text-sm leading-6 text-black/75">Guía independiente de viaje. Este sitio no es el sitio oficial del Parque Calderón, del Municipio de Cuenca ni de ninguna institución pública o religiosa. El Parque Calderón forma parte del Centro Histórico inscrito por UNESCO, sin una declaración individual propia.</p>}
+        <p class="sans mt-4 text-sm"><a href={home} class="text-[#315849] underline">{english ? 'Back to the main Parque Calderón guide' : 'Volver a la guía principal del Parque Calderón'}</a></p>
       </section>
     </div>
   </main>

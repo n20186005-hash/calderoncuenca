@@ -78,17 +78,17 @@ export function webPageLd(site: string | undefined) {
   };
 }
 
-/** Article schema for the Spanish guide pages. It never invents prices, hours or ratings. */
+/** Article schema for the guide pages. */
 export function articleLd(
   site: string | undefined,
-  opts: { title: string; description: string; path: string; dateModified: string; mentions?: string[] }
+  opts: { title: string; description: string; path: string; dateModified: string; mentions?: string[]; language?: string }
 ) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: opts.title,
     description: opts.description,
-    inLanguage: 'es-EC',
+    inLanguage: opts.language ?? 'es-EC',
     mainEntityOfPage: site ? new URL(opts.path, site).toString() : opts.path,
     datePublished: opts.dateModified,
     dateModified: opts.dateModified,

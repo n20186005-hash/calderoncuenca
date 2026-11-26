@@ -6,18 +6,22 @@ import { historiaTopics } from './topics/historia';
 import { cercaTopics } from './topics/cerca';
 import { comerTopics } from './topics/comer';
 import { rutasTopics } from './topics/rutas';
+import { museumTopics, museumTopicsEn } from './topics/museums';
 
-/** All 36 published Spanish guide pages, ordered by editorial group. */
+/** Spanish guide pages, ordered by editorial group. */
 export const TOPICS: TopicContent[] = [
   ...practicoTopics,
   ...transporteTopics,
   ...historiaTopics,
   ...cercaTopics,
+  ...museumTopics,
   ...comerTopics,
   ...rutasTopics
 ];
 
-const topicMap = new Map(TOPICS.map((topic) => [topic.slug, topic]));
+export const ENGLISH_TOPICS = museumTopicsEn;
+
+const topicMap = new Map([...TOPICS, ...ENGLISH_TOPICS].map((topic) => [topic.slug, topic]));
 
 export function getTopic(slug: string): TopicContent | undefined {
   return topicMap.get(slug);

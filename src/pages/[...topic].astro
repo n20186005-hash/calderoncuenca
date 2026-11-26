@@ -1,9 +1,9 @@
 ---
 import TopicPage from '../components/TopicPage.astro';
-import { TOPICS, type TopicContent } from '../data/topics';
+import { ENGLISH_TOPICS, TOPICS, type TopicContent } from '../data/topics';
 
 export function getStaticPaths() {
-  return TOPICS.map((topic) => ({
+  return [...TOPICS, ...ENGLISH_TOPICS].map((topic) => ({
     params: { topic: topic.slug },
     props: { topic }
   }));

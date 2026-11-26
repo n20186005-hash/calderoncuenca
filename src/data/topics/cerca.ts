@@ -1,4 +1,5 @@
 import type { TopicContent } from '../topic-types';
+import { MUSEUM_ROUTES } from '../topic-slugs';
 
 export const cercaTopics: TopicContent[] = [
   {
@@ -74,7 +75,7 @@ export const cercaTopics: TopicContent[] = [
       { q: '¿Se puede subir a las terrazas?', a: 'Las reseñas turísticas mencionan terrazas y criptas, pero esta guía no verifica que estén abiertas ni sus condiciones. Pregunta en el recinto por el acceso, el horario y la posible tarifa.' },
       { q: '¿La Catedral Nueva es la misma que la Catedral Vieja?', a: 'No. La Catedral Nueva es el templo de las cúpulas azules junto al parque; El Sagrario está vinculado al Museo Catedral Vieja. Son edificios distintos con administraciones diferentes.' }
     ],
-    related: ['cerca/catedral-vieja', 'cerca/plaza-de-las-flores', 'edificios-historicos', 'ruta-1-hora', 'mejores-fotos'],
+    related: ['cerca/catedral-vieja', 'cerca/plaza-de-las-flores', 'edificios-historicos', 'ruta-1-hora', 'mejores-fotos', MUSEUM_ROUTES.modern.es],
     sources: ['inpc', 'catedralVieja', 'unesco', 'maps'],
     mentions: ['Catedral Nueva de Cuenca', 'Parque Calderón', 'Museo Catedral Vieja'],
     mapsQuery: 'Catedral de la Inmaculada Concepción, Cuenca, Ecuador',
@@ -148,7 +149,7 @@ export const cercaTopics: TopicContent[] = [
       { q: '¿Está abierto todos los días?', a: 'No se puede afirmar sin consultar la programación del recinto. Los museos pueden cerrar por mantenimiento, actos o calendario propio: confirma antes de incluirlo en una ruta ajustada.' },
       { q: '¿Se llega caminando desde el Parque Calderón?', a: 'Sí, el recorrido es corto y se hace por calles del Centro Histórico. Revisa los cruces y el pavimento si llueve o si necesitas una ruta con menos desniveles.' }
     ],
-    related: ['cerca/catedral-nueva', 'cerca/plaza-de-las-flores', 'cerca/museo-de-las-conceptas', 'edificios-historicos', 'ruta-medio-dia'],
+    related: ['cerca/catedral-nueva', 'cerca/plaza-de-las-flores', 'cerca/museo-de-las-conceptas', 'edificios-historicos', 'ruta-medio-dia', MUSEUM_ROUTES.remigio.es],
     sources: ['catedralVieja', 'inpc', 'visitCuenca', 'maps'],
     mentions: ['Catedral Vieja de Cuenca', 'Museo Catedral Vieja', 'Parque Calderón', 'Centro Histórico de Cuenca'],
     mapsQuery: 'Museo Catedral Vieja, Cuenca, Ecuador',
@@ -349,7 +350,7 @@ export const cercaTopics: TopicContent[] = [
       { q: '¿Está lejos del Parque Calderón?', a: 'Está en el Centro Histórico y el recorrido se hace a pie. Traza el tramo en un mapa y revisa cruces y pavimento, sobre todo con lluvia.' },
       { q: '¿Se permite fotografiar el interior?', a: 'Las normas las fija el museo y pueden variar según la sala o la exposición. Pregunta en taquilla antes de usar la cámara o el flash.' }
     ],
-    related: ['cerca/catedral-vieja', 'cerca/plaza-san-francisco', 'ruta-medio-dia', 'edificios-historicos', 'visitar-con-lluvia'],
+    related: ['cerca/catedral-vieja', 'cerca/plaza-san-francisco', 'ruta-medio-dia', 'edificios-historicos', 'visitar-con-lluvia', MUSEUM_ROUTES.remigio.es],
     sources: ['inpc', 'unesco', 'visitCuenca', 'maps'],
     mentions: ['Museo de las Conceptas', 'Parque Calderón', 'Centro Histórico de Cuenca'],
     mapsQuery: 'Museo de las Conceptas, Cuenca, Ecuador',
@@ -416,7 +417,7 @@ export const cercaTopics: TopicContent[] = [
       { q: '¿Se puede ir caminando desde el Parque Calderón?', a: 'Sí, es un paseo corto por el centro histórico. Revisa los cruces y el pavimento si llueve o si vas con niños o con movilidad reducida.' },
       { q: '¿Qué más se puede ver en la misma ruta?', a: 'Catedral Nueva, Catedral Vieja, Plaza de las Flores, Museo de las Conceptas, Calle Larga y la ribera del Tomebamba aparecen en las rutas oficiales y en los itinerarios de esta guía.' }
     ],
-    related: ['cerca/plaza-de-las-flores', 'cerca/museo-de-las-conceptas', 'cerca/catedral-vieja', 'ruta-medio-dia', 'mejores-fotos'],
+    related: ['cerca/plaza-de-las-flores', 'cerca/museo-de-las-conceptas', 'cerca/catedral-vieja', 'ruta-medio-dia', 'mejores-fotos', MUSEUM_ROUTES.modern.es],
     sources: ['visitCuenca', 'inpc', 'maps'],
     mentions: ['Plaza San Francisco', 'Parque Calderón', 'Centro Histórico de Cuenca'],
     mapsQuery: 'Plaza San Francisco, Cuenca, Ecuador',

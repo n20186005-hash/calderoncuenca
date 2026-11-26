@@ -19,11 +19,11 @@ pnpm build
 pnpm check:guides
 ```
 
-`check:guides` valida el resultado de `dist/`: las 36 guías, canonical y hreflang por página, datos estructurados (Article + BreadcrumbList + FAQPage), coincidencia entre FAQ visibles y JSON-LD, enlaces internos sin destinos rotos, el clúster de la portada y las 42 URL del sitemap.
+`check:guides` valida el resultado de `dist/`: las 40 páginas de guía, canonical y hreflang por página, datos estructurados (Article + BreadcrumbList + FAQPage), coincidencia entre FAQ visibles y JSON-LD, enlaces internos sin destinos rotos, el clúster de la portada y las 46 URL del sitemap.
 
-## Guías temáticas en español
+## Guías temáticas
 
-Se publican 36 guías independientes en español (`es-EC`), organizadas en seis grupos: información práctica, transporte, historia y patrimonio, lugares cercanos, comida y alojamiento, rutas y fotografía. No tienen versión inglesa y por eso solo declaran `hreflang="es-EC"` y `x-default`; las seis páginas bilingües originales mantienen el par `es-EC` / `en` / `x-default`.
+Se publican 38 guías en español (`es-EC`), organizadas en seis grupos. Las guías del Museo Remigio Crespo Toral y del Museo Municipal de Arte Moderno también tienen versión en inglés, con enlaces de idioma recíprocos en la página y en el sitemap. Las demás guías temáticas declaran `es-EC` y `x-default`.
 
 - Registro de URL y fuentes: `src/data/topic-slugs.ts`.
 - Contenido por grupo: `src/data/topics/*.ts`; `src/data/topics.ts` los reúne y resuelve los enlaces relacionados.

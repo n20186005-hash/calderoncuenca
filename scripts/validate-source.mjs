@@ -1,26 +1,24 @@
-import { build } from 'esbuild';
+import { existsSync } from 'node:fs';
+import { registerHooks } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
 
-const root = fileURLToPath(new URL('..', import.meta.url));
-const entry = resolve(root, 'scripts/_validate_entry.ts');
-const out = resolve(root, 'scripts/_validate_bundle.mjs');
-
-await build({
-  entryPoints: [entry],
-  bundle: true,
-  format: 'esm',
-  platform: 'node',
-  outfile: out,
-  logLevel: 'silent'
+const hooks = registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (specifier.startsWith('.') && context.parentURL?.endsWith('.ts')) {
+      const tsModule = new URL(`${specifier}.ts`, context.parentURL);
+      if (existsSync(fileURLToPath(tsModule))) return nextResolve(tsModule.href, context);
+    }
+    return nextResolve(specifier, context);
+  }
 });
 
-const mod = await import(pathToFileURL(out).toString() + `?t=${Date.now()}`);
-const { failures } = mod.run();
+const { run } = await import('./_validate_entry.ts');
+hooks.deregister();
+
+const { failures } = run();
 if (failures.length) {
   console.error(`FAIL: ${failures.length} issue(s)`);
-  for (const f of failures) console.error('  - ' + f);
+  for (const f of failures.slice(0, 60)) console.error('  - ' + f);
   process.exit(1);
 }
-console.log('PASS: 36 topics, groups, related links, Place/WebPage schemas and language purity validated from source.');
+console.log('PASS: 40 topics, groups, related links, Place/WebPage schemas and language purity validated from source.');

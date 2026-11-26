@@ -1,11 +1,11 @@
 import { MAPS_URL } from './site';
 
-/** Date of the editorial review shared by every Spanish guide page. */
+/** Review date of the original Spanish guide collection. */
 export const CHECK_DATE = '9 de noviembre de 2026';
 
 export type TopicGroup = 'practico' | 'transporte' | 'historia' | 'cerca' | 'comer' | 'rutas';
 export type Priority = 'P0' | 'P1' | 'P2';
-export type SourceKey = 'municipio' | 'inpc' | 'unesco' | 'visitCuenca' | 'catedralVieja' | 'folleto' | 'maps';
+export type SourceKey = 'municipio' | 'inpc' | 'unesco' | 'visitCuenca' | 'catedralVieja' | 'folleto' | 'maps' | 'remigio' | 'modern' | 'cultureCalendar' | 'holidayAgenda';
 
 export const TOPIC_GROUP_ORDER: TopicGroup[] = ['practico', 'transporte', 'historia', 'cerca', 'comer', 'rutas'];
 
@@ -18,7 +18,16 @@ export const TOPIC_GROUP_LABELS: Record<TopicGroup, string> = {
   rutas: 'Rutas y fotografía'
 };
 
-/** The 36 Spanish guide URLs. Slugs are paths relative to the site root; some live under /cerca/. */
+export const MUSEUM_ROUTES = {
+  remigio: { es: 'cerca/museo-remigio-crespo-toral', en: 'en/nearby/remigio-crespo-toral-museum' },
+  modern: { es: 'cerca/museo-de-arte-moderno', en: 'en/nearby/museum-of-modern-art' }
+} as const;
+
+export function museumRoute(slug: string) {
+  return Object.values(MUSEUM_ROUTES).find(({ es, en }) => slug === es || slug === en);
+}
+
+/** Spanish guide slugs relative to the site root. */
 export const TOPIC_SLUGS: string[] = [
   // A · Información práctica (P0)
   'reapertura-2026',
@@ -48,6 +57,7 @@ export const TOPIC_SLUGS: string[] = [
   'cerca/seminario-san-luis',
   'cerca/museo-de-las-conceptas',
   'cerca/plaza-san-francisco',
+  ...Object.values(MUSEUM_ROUTES).map(({ es }) => es),
   // E · Comer, café y dormir (P1)
   'cerca/restaurantes',
   'cerca/cafeterias',
@@ -101,6 +111,22 @@ export const SOURCE_LINKS: Record<SourceKey, TopicSource> = {
   folleto: {
     label: 'Ruta Francesa, edición 2016: calles que rodean el parque',
     url: 'https://www.cuenca.com.ec/sites/default/files/Folleto%20Ruta%20Francesa%20Espanol.pdf'
+  },
+  remigio: {
+    label: 'Cultura Cuenca · Museo Municipal Remigio Crespo Toral',
+    url: 'https://cultura.cuenca.gob.ec/espacios-culturales/museos-municipales/remigio-crespo/'
+  },
+  modern: {
+    label: 'Cultura Cuenca · Museo Municipal de Arte Moderno',
+    url: 'https://cultura.cuenca.gob.ec/espacios-culturales/museos-municipales/mmam/'
+  },
+  cultureCalendar: {
+    label: 'Cultura Cuenca · Agenda cultural',
+    url: 'https://cultura.cuenca.gob.ec/agenda/'
+  },
+  holidayAgenda: {
+    label: 'Municipio de Cuenca · Agenda del feriado de mayo de 2026',
+    url: 'https://www.cuenca.gob.ec/sites/default/files/archivos/agenda_24mayo_2026.pdf'
   },
   maps: {
     label: 'Google Maps: Parque Calderón',

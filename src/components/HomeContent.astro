@@ -3,7 +3,7 @@ import AccessNote from './AccessNote.astro';
 import TopicLinks from './TopicLinks.astro';
 import { content } from '../data/content';
 import { HERO_IMAGE, MAPS_URL } from '../data/site';
-import { topicsByGroup, topicPath } from '../data/topics';
+import { ENGLISH_TOPICS, topicsByGroup, topicPath } from '../data/topics';
 import type { Locale } from '../i18n';
 
 interface Props { locale: Locale }
@@ -12,9 +12,8 @@ const c = content[locale];
 const mapHl = locale === 'es' ? 'es' : 'en';
 const mapSrc = `https://www.google.com/maps?q=Parque%20Calder%C3%B3n%2C%20Cuenca%2C%20Ecuador&output=embed&hl=${mapHl}&gl=ec`;
 const showSpanishCluster = locale === 'es';
-const cercaGuides = showSpanishCluster
-  ? topicsByGroup('cerca').map((t) => ({ href: topicPath(t.slug), label: t.navTitle }))
-  : [];
+const nearbyTopics = showSpanishCluster ? topicsByGroup('cerca') : ENGLISH_TOPICS;
+const cercaGuides = nearbyTopics.map((topic) => ({ href: topicPath(topic.slug), label: topic.navTitle }));
 ---
 
 <main id="inicio">

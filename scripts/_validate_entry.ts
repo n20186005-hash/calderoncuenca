@@ -1,4 +1,4 @@
-import { TOPICS, getTopic, relatedTopics, groupedTopics } from '../src/data/topics';
+import { TOPICS, ENGLISH_TOPICS, TOPIC_SLUGS, getTopic, relatedTopics, groupedTopics } from '../src/data/topics';
 import { placeLd, webPageLd, articleLd } from '../src/lib/schema';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -9,11 +9,13 @@ export function run() {
   const ok = (c: boolean, m: string) => { if (!c) failures.push(m); };
   const site = 'https://calderoncuenca.com/';
 
-  ok(TOPICS.length === 36, `expected 36 topics, got ${TOPICS.length}`);
-  const slugs = TOPICS.map((t) => t.slug);
-  ok(new Set(slugs).size === 36, 'duplicate slugs detected');
+  ok(TOPICS.length === 38 && ENGLISH_TOPICS.length === 2, 'expected 38 Spanish and 2 English topics');
+  ok(TOPIC_SLUGS.length === TOPICS.length && TOPICS.every((t) => TOPIC_SLUGS.includes(t.slug)), 'Spanish topic registry mismatch');
+  const allTopics = [...TOPICS, ...ENGLISH_TOPICS];
+  const slugs = allTopics.map((t) => t.slug);
+  ok(new Set(slugs).size === allTopics.length, 'duplicate slugs detected');
 
-  for (const t of TOPICS) {
+  for (const t of allTopics) {
     ok(t.sections.length >= 4, `${t.slug}: fewer than 4 sections`);
     ok(t.faqs.length >= 3, `${t.slug}: fewer than 3 FAQs`);
     ok(t.related.length >= 3, `${t.slug}: fewer than 3 related links`);
@@ -21,7 +23,9 @@ export function run() {
     ok(relatedTopics(t).length >= 3, `${t.slug}: resolved related links < 3`);
     const attractionSlugs = [
       'cerca/catedral-nueva', 'cerca/catedral-vieja', 'cerca/plaza-de-las-flores',
-      'cerca/seminario-san-luis', 'cerca/museo-de-las-conceptas', 'cerca/plaza-san-francisco'
+      'cerca/seminario-san-luis', 'cerca/museo-de-las-conceptas', 'cerca/plaza-san-francisco',
+      'cerca/museo-remigio-crespo-toral', 'cerca/museo-de-arte-moderno',
+      'en/nearby/remigio-crespo-toral-museum', 'en/nearby/museum-of-modern-art'
     ];
     if (attractionSlugs.includes(t.slug)) ok(!!t.placeName && !!t.placeDesc, `${t.slug}: missing placeName/placeDesc`);
     if (['historia', 'monumento-abdon-calderon', 'glorieta-parque-calderon'].includes(t.slug)) {
@@ -39,7 +43,7 @@ export function run() {
   ok(a['@type'] === 'Article' && !!a.mentions, 'articleLd mentions');
 
   const cjk = /[一-鿿]/;
-  for (const f of ['practico', 'transporte', 'historia', 'cerca', 'comer', 'rutas']) {
+  for (const f of ['practico', 'transporte', 'historia', 'cerca', 'comer', 'rutas', 'museums']) {
     const src = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'data', 'topics', `${f}.ts`), 'utf8');
     ok(!cjk.test(src), `CJK characters in ${f}.ts`);
   }
