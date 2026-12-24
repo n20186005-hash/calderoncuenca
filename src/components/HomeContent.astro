@@ -1,6 +1,7 @@
 ---
 import AccessNote from './AccessNote.astro';
 import TopicLinks from './TopicLinks.astro';
+import TuribusTour from './TuribusTour.astro';
 import { content } from '../data/content';
 import { HERO_IMAGE, MAPS_URL } from '../data/site';
 import { ENGLISH_TOPICS, topicsByGroup, topicPath } from '../data/topics';
@@ -55,14 +56,25 @@ const cercaGuides = nearbyTopics.map((topic) => ({ href: topicPath(topic.slug), 
   <div class="rule mx-auto max-w-6xl"></div>
 
   <section class="mx-auto max-w-6xl px-6 py-16 grid gap-8 lg:grid-cols-3">
-    <article class="rounded-[2rem] bg-[#315849] p-8 text-white lg:col-span-2"><p class="sans text-xs uppercase tracking-[.2em] text-white/70">{c.mejorMomento.eyebrow}</p><h2 class="mt-3 text-4xl">{c.mejorMomento.h2}</h2><p class="mt-5 max-w-2xl text-lg leading-8 text-white/80">{c.mejorMomento.p}</p></article>
+    <article class="rounded-[2rem] bg-[#315849] p-8 text-white lg:col-span-2"><p class="sans text-xs uppercase tracking-[.2em] text-white/70">{c.mejorMomento.eyebrow}</p><h2 class="mt-3 text-4xl">{c.mejorMomento.h2}</h2><p class="mt-5 max-w-2xl text-lg leading-8 text-white/80">{c.mejorMomento.p}</p>
+      <p class="sans mt-4 text-sm">
+        <a href="https://servicios.inamhi.gob.ec/pronostico/" class="font-semibold underline underline-offset-4">
+          {locale === 'es' ? 'Consultar el pronóstico de INAMHI (Azuay)' : 'Check the INAMHI forecast for Azuay (in Spanish)'}
+        </a>
+      </p>
+    </article>
     <article class="rounded-[2rem] border border-black/10 bg-[#c7a45b]/20 p-8"><p class="sans text-xs uppercase tracking-[.2em]">{c.mejorMomento.consejoEyebrow}</p><h3 class="mt-3 text-2xl">{c.mejorMomento.consejoH3}</h3><p class="mt-4 leading-7 text-black/75">{c.mejorMomento.consejoP}</p></article>
   </section>
 
   <section class="bg-[#1d2a25] text-white">
     <div class="mx-auto grid max-w-6xl gap-10 px-6 py-16 lg:grid-cols-2">
-      <div><p class="sans text-xs uppercase tracking-[.24em] text-[#c7a45b]">{c.llegar.eyebrow}</p><h2 class="mt-3 text-4xl">{c.llegar.h2}</h2><div class="mt-7 space-y-5 text-white/80 leading-7">{c.llegar.p.map((para) => <p>{para}</p>)}</div></div>
-      <div class="overflow-hidden rounded-[2rem] border border-white/15 bg-white/5">
+      <div>
+        <p class="sans text-xs uppercase tracking-[.24em] text-[#c7a45b]">{c.llegar.eyebrow}</p>
+        <h2 class="mt-3 text-4xl">{c.llegar.h2}</h2>
+        <div class="mt-7 space-y-5 text-white/80 leading-7">{c.llegar.p.map((para) => <p>{para}</p>)}</div>
+        <TuribusTour locale={locale} />
+      </div>
+      <div class="self-start overflow-hidden rounded-[2rem] border border-white/15 bg-white/5">
         <iframe title={c.llegar.mapTitle} src={mapSrc} width="100%" height="480" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         <a href={MAPS_URL} rel="noopener" class="sans block bg-white/10 px-6 py-4 text-sm text-white no-underline hover:bg-white/15">{c.llegar.mapLinkText}</a>
       </div>

@@ -1,0 +1,37 @@
+---
+import type { Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const copy = {
+  es: {
+    title: 'Tour panorámico en bus de dos pisos',
+    description: 'Turibus Cuenca ofrece un recorrido de pago con audioguía. La salida y el regreso son en Luis Cordero 874, junto a la Catedral Vieja, en el Parque Calderón.',
+    route: 'El itinerario publicado incluye el mirador de Turi. La entrada al Museo Pumapungo se gestiona por separado. El tour no incluye entradas a las catedrales ni recogida en el hotel. El bus no está adaptado para sillas de ruedas.',
+    walking: 'Si prefieres un plan gratuito por tu cuenta, recorre la plaza y mira las fachadas de las catedrales a pie.',
+    disclosure: 'Podemos recibir una comisión si reservas a través de este enlace.',
+    action: 'Ver disponibilidad en Viator',
+  },
+  en: {
+    title: 'Double-decker sightseeing tour',
+    description: 'Turibus Cuenca offers a paid bus tour with an audio guide. It starts and ends at Luis Cordero 874, next to the Old Cathedral on Parque Calderón.',
+    route: 'The published itinerary includes the Turi viewpoint. Admission to Pumapungo Museum is separate. Cathedral admission and hotel pickup are outside the tour, and the bus is not wheelchair accessible.',
+    walking: 'For a free self-guided visit, walk around the square and see the cathedral façades from outside.',
+    disclosure: 'We may earn a commission if you book through this link.',
+    action: 'Check availability on Viator',
+  },
+}[locale];
+---
+
+<aside class="mt-8 rounded-[2rem] bg-[#f4efe4] p-6 text-[#1d2a25]">
+  <h3 class="text-2xl font-semibold">{copy.title}</h3>
+  <p class="mt-3 leading-7">{copy.description}</p>
+  <p class="mt-3 leading-7">{copy.route}</p>
+  <p class="mt-3 leading-7">{copy.walking}</p>
+  <p class="sans mb-3 mt-5 text-sm leading-6">{copy.disclosure}</p>
+  <a
+    href="https://www.viator.com/es-ES/tours/Cuenca/Turibus-Bus-Cuenca-Cuenca-City-Tour-SightSeeingTour/d23726-101274P1?pid=P00339361&amp;mcid=42383&amp;medium=link&amp;campaign=calderon-cuenca-turibus"
+    rel="sponsored"
+    class="sans inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#315849] px-4 py-3 text-center font-bold leading-snug text-white no-underline hover:bg-[#1d2a25] md:min-h-[64px] md:w-[280px]"
+  >{copy.action}</a>
+</aside>
